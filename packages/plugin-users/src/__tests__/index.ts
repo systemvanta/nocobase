@@ -59,7 +59,7 @@ export async function getApp() {
   app.resourcer.use(middlewares.associated);
   app.resourcer.registerActionHandlers({...actions.associate, ...actions.common});
   app.registerPlugin('collections', [path.resolve(__dirname, '../../../plugin-collections')]);
-  app.registerPlugin('file-manager', [plugin]);
+  app.registerPlugin('users', [plugin]);
   await app.loadPlugins();
   await app.database.sync();
   app.use(async (ctx, next) => {
