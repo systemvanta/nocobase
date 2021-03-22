@@ -72,7 +72,10 @@ export function Login(props: any) {
                 width: '100%',
               },
               placeholder: '密码',
-            }
+            },
+            "x-props": {
+              help: <Link to={'/lostpassword'}>忘记密码？</Link>
+            },
           },
         }
       }}>
