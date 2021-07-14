@@ -1,14 +1,14 @@
 ---
-title: 全站演示
+title: 介绍
 nav:
   title: 组件
   path: /client
 toc: menu
 group:
   order: 0
-  title: 全站演示
+  title: 概念
   path: /client
 ---
 
-<code src="./demos/demo1.tsx"/>
+# 介绍
 
