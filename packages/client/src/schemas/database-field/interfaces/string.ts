@@ -1,10 +1,12 @@
 import { ISchema } from '@formily/react';
+import { defaultProps } from './properties';
 
 export const string: ISchema = {
   name: 'string',
   type: 'object',
-  title: '单行文本',
   group: 'basic',
+  order: 1,
+  title: '单行文本',
   default: {
     interface: 'string',
     dataType: 'string',
@@ -18,38 +20,7 @@ export const string: ISchema = {
     } as ISchema,
   },
   properties: {
-    'uiSchema.title': {
-      type: 'string',
-      title: '字段名称',
-      required: true,
-      'x-decorator': 'FormItem',
-      'x-component': 'Input',
-    },
-    name: {
-      type: 'string',
-      title: '字段标识',
-      required: true,
-      'x-disabled': true,
-      'x-decorator': 'FormItem',
-      'x-component': 'Input',
-    },
-    dataType: {
-      type: 'string',
-      title: '数据类型',
-      required: true,
-      'x-decorator': 'FormItem',
-      'x-component': 'Select',
-      enum: [
-        { label: 'String', value: 'string' },
-        { label: 'Text', value: 'text' },
-      ],
-    },
-    'uiSchema.required': {
-      type: 'string',
-      title: '必填',
-      'x-decorator': 'FormItem',
-      'x-component': 'Checkbox',
-    },
+    ...defaultProps,
   },
   operations: [
     { label: '等于', value: 'eq' },
