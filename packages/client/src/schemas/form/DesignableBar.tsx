@@ -59,15 +59,15 @@ export const DesignableBar = observer((props) => {
             }}
             overlay={
               <Menu>
-                <Menu.Item
+                {/* <Menu.Item
                   key={'update'}
                   onClick={() => {
                     field.readPretty = true;
                   }}
                 >
                   编辑表单配置
-                </Menu.Item>
-                <Menu.Divider />
+                </Menu.Item> */}
+                {/* <Menu.Divider /> */}
                 <Menu.Item
                   key={'delete'}
                   onClick={async () => {
@@ -79,7 +79,7 @@ export const DesignableBar = observer((props) => {
                     }
                   }}
                 >
-                  删除当前表单
+                  移除
                 </Menu.Item>
               </Menu>
             }
