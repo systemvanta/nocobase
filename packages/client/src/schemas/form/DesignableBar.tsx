@@ -35,8 +35,9 @@ export const DesignableBar = observer((props) => {
   const [visible, setVisible] = useState(false);
   const { dragRef } = useContext(DraggableBlockContext);
   const { props: tableProps } = useTable();
-  const collectionName = field.componentProps?.collectionName || tableProps?.collectionName;
-  const { collection } = useCollection({ collectionName });
+  const { collection } = useCollectionContext();
+  // const collectionName = field.componentProps?.collectionName || tableProps?.collectionName;
+  // const { collection } = useCollection({ collectionName });
   return (
     <div className={cls('designable-bar', { active: visible })}>
       <div className={'designable-info'}>{collection?.title || collection?.name}</div>
