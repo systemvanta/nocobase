@@ -183,9 +183,7 @@ export const FieldDesignableBar = observer((props) => {
                     console.log({ schema, removed, fieldName });
                     const last = removed.pop();
                     displayed.remove(fieldName);
-                    if (isGridRowOrCol(last)) {
-                      await removeSchema(last);
-                    }
+                    await removeSchema(last);
                   }}
                 >
                   移除
