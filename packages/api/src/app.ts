@@ -1,4 +1,4 @@
-import Api from '@nocobase/server';
+import Server from '@nocobase/server';
 
 // @ts-ignore
 const sync = global.sync || {
@@ -10,14 +10,14 @@ const sync = global.sync || {
 
 console.log('process.env.NOCOBASE_ENV', process.env.NOCOBASE_ENV);
 
-const api = Api.create({
+const api = new Server({
   database: {
     username: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_DATABASE,
     host: process.env.DB_HOST,
-    port: process.env.DB_PORT,
-    dialect: process.env.DB_DIALECT,
+    port: process.env.DB_PORT as any,
+    dialect: process.env.DB_DIALECT as any,
     dialectOptions: {
       charset: 'utf8mb4',
       collate: 'utf8mb4_unicode_ci',
@@ -25,7 +25,7 @@ const api = Api.create({
     pool: {
       max: 5,
       min: 0,
-      acquire: 30000,
+      acquire: 60000,
       idle: 10000,
     },
     logging: process.env.DB_LOG_SQL === 'on' ? console.log : false,
@@ -47,7 +47,7 @@ const plugins = [
   '@nocobase/plugin-permissions',
   '@nocobase/plugin-export',
   '@nocobase/plugin-system-settings',
-  // '@nocobase/plugin-automations',
+  // // '@nocobase/plugin-automations',
   '@nocobase/plugin-china-region',
 ];
 
