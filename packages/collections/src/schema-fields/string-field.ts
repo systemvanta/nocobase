@@ -5,11 +5,4 @@ export class StringField extends SchemaField {
   get dataType() {
     return DataTypes.STRING;
   }
-
-  toSequelize() {
-    return {
-      ...this.options,
-      type: this.dataType,
-    };
-  }
 }
