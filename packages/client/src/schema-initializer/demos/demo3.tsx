@@ -16,7 +16,7 @@ const useFormItemInitializerFields = () => {
     {
       key: 'name',
       title: 'Name',
-      component: 'FormItemInitializer',
+      component: InitializeFormItem,
       schema: {
         type: 'string',
         title: 'Name',
@@ -28,7 +28,7 @@ const useFormItemInitializerFields = () => {
     {
       key: 'title',
       title: 'Title',
-      component: 'FormItemInitializer',
+      component: InitializeFormItem,
       schema: {
         type: 'string',
         title: 'Title',
@@ -40,7 +40,7 @@ const useFormItemInitializerFields = () => {
   ];
 };
 
-const FormItemInitializerButton = observer((props: any) => {
+const AddFormItemButton = observer((props: any) => {
   return (
     <SchemaInitializer.Button
       wrap={(schema) => schema}
@@ -55,7 +55,7 @@ const FormItemInitializerButton = observer((props: any) => {
         },
         {
           title: 'Add text',
-          component: 'AddTextFormItemInitializer',
+          component: InitializeTextFormItem,
         },
       ]}
     >
@@ -89,7 +89,7 @@ const useCurrentFieldSchema = (path: string) => {
   };
 };
 
-const FormItemInitializer = (props) => {
+const InitializeFormItem = (props) => {
   const { title, schema, insert } = props;
   const { exists, remove } = useCurrentFieldSchema(schema['x-collection-field']);
   return (
@@ -110,7 +110,7 @@ const FormItemInitializer = (props) => {
   );
 };
 
-const AddTextFormItemInitializer = (props) => {
+const InitializeTextFormItem = (props) => {
   const { title, insert } = props;
   return (
     <SchemaInitializer.Item
@@ -132,16 +132,14 @@ const Page = (props) => {
   return (
     <div>
       {props.children}
-      <FormItemInitializerButton />
+      <AddFormItemButton />
     </div>
   );
 };
 
 export default function App() {
   return (
-    <SchemaComponentProvider
-      components={{ Page, Form, Input, FormItem, Markdown, FormItemInitializer, AddTextFormItemInitializer }}
-    >
+    <SchemaComponentProvider components={{ Page, Form, Input, FormItem, Markdown }}>
       <SchemaComponent
         schema={{
           type: 'void',
