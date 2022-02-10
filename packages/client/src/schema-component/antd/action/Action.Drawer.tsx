@@ -1,17 +1,18 @@
 import { css } from '@emotion/css';
 import { observer, RecursionField, useField, useFieldSchema } from '@formily/react';
 import { Drawer } from 'antd';
-import React, { useContext } from 'react';
+import React from 'react';
 import { createPortal } from 'react-dom';
-import { VisibleContext } from './context';
+import { useActionContext } from './hooks';
 import { ComposedActionDrawer } from './types';
 
 export const ActionDrawer: ComposedActionDrawer = observer((props) => {
-  const [visible, setVisible] = useContext(VisibleContext);
+  const { footerNodeName = 'Action.Drawer.Footer', ...others } = props;
+  const { visible, setVisible } = useActionContext();
   const schema = useFieldSchema();
   const field = useField();
   const footerSchema = schema.reduceProperties((buf, s) => {
-    if (s['x-component'] === 'Action.Drawer.Footer') {
+    if (s['x-component'] === footerNodeName) {
       return s;
     }
     return buf;
@@ -22,7 +23,7 @@ export const ActionDrawer: ComposedActionDrawer = observer((props) => {
         <Drawer
           width={'50%'}
           title={schema.title}
-          {...props}
+          {...others}
           destroyOnClose
           visible={visible}
           onClose={() => setVisible(false)}
@@ -43,7 +44,7 @@ export const ActionDrawer: ComposedActionDrawer = observer((props) => {
                   schema={schema}
                   onlyRenderProperties
                   filterProperties={(s) => {
-                    return s['x-component'] === 'Action.Drawer.Footer';
+                    return s['x-component'] === footerNodeName;
                   }}
                 />
               </div>
@@ -55,7 +56,7 @@ export const ActionDrawer: ComposedActionDrawer = observer((props) => {
             schema={schema}
             onlyRenderProperties
             filterProperties={(s) => {
-              return s['x-component'] !== 'Action.Drawer.Footer';
+              return s['x-component'] !== footerNodeName;
             }}
           />
         </Drawer>,
