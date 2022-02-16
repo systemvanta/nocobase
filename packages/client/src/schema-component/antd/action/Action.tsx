@@ -3,6 +3,7 @@ import { Button } from 'antd';
 import React, { useState } from 'react';
 import ActionContainer from './Action.Container';
 import { ActionDrawer } from './Action.Drawer';
+import { ActionLink } from './Action.Link';
 import { ActionModal } from './Action.Modal';
 import { ActionPage } from './Action.Page';
 import { ActionContext } from './context';
@@ -32,6 +33,7 @@ export const Action: ComposedAction = observer((props: any) => {
   );
 });
 
+Action.Link = ActionLink;
 Action.Drawer = ActionDrawer;
 Action.Modal = ActionModal;
 Action.Container = ActionContainer;
