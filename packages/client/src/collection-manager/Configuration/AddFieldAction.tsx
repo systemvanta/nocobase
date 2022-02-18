@@ -3,13 +3,11 @@ import { ISchema } from '@formily/react';
 import { uid } from '@formily/shared';
 import { Button, Dropdown, Menu } from 'antd';
 import React, { useState } from 'react';
-import { useAPIClient } from '../../api-client';
-import { useRecord } from '../../record-provider';
 import { ActionContext, SchemaComponent } from '../../schema-component';
 import { useCollectionManager } from '../hooks';
 import { IField } from '../interfaces/types';
 
-const getSchema = (schema: IField, useAction): ISchema => {
+const getSchema = (schema: IField): ISchema => {
   if (!schema) {
     return;
   }
@@ -26,7 +24,7 @@ const getSchema = (schema: IField, useAction): ISchema => {
             name: `f_${uid()}`,
           },
         },
-        title: 'Drawer Title',
+        title: '{{ t("Add field") }}',
         properties: {
           type: {
             'x-component': 'CollectionField',
@@ -34,7 +32,8 @@ const getSchema = (schema: IField, useAction): ISchema => {
           },
           'uiSchema.title': {
             type: 'number',
-            title: '字段名称',
+            title: '{{ t("Field display name") }}',
+            required: true,
             'x-component': 'Input',
             'x-decorator': 'FormItem',
           },
@@ -49,18 +48,18 @@ const getSchema = (schema: IField, useAction): ISchema => {
             'x-component': 'Action.Drawer.Footer',
             properties: {
               action1: {
-                title: 'Cancel',
+                title: '{{ t("Cancel") }}',
                 'x-component': 'Action',
                 'x-component-props': {
                   useAction: '{{ useCancelAction }}',
                 },
               },
               action2: {
-                title: 'Submit',
+                title: '{{ t("Submit") }}',
                 'x-component': 'Action',
                 'x-component-props': {
                   type: 'primary',
-                  useAction,
+                  useAction: '{{ useCreateActionAndRefreshCM }}',
                 },
               },
             },
@@ -81,7 +80,7 @@ export const AddFieldAction = () => {
         overlay={
           <Menu
             onClick={(info) => {
-              const schema = getSchema(getInterface(info.key), '{{ useCreateActionAndRefreshCM }}');
+              const schema = getSchema(getInterface(info.key));
               setSchema(schema);
               setVisible(true);
             }}
@@ -98,38 +97,6 @@ export const AddFieldAction = () => {
           添加字段
         </Button>
       </Dropdown>
-      <SchemaComponent schema={schema} />
-    </ActionContext.Provider>
-  );
-};
-
-export const EditFieldAction = (props) => {
-  const record = useRecord();
-  const { getInterface } = useCollectionManager();
-  const [visible, setVisible] = useState(false);
-  const [schema, setSchema] = useState({});
-  const api = useAPIClient();
-  return (
-    <ActionContext.Provider value={{ visible, setVisible }}>
-      <a
-        onClick={async () => {
-          const { data } = await api.resource('collections.fields', record.collectionName).get({
-            filterByTk: record.name,
-            appends: ['uiSchema'],
-          });
-          const schema = getSchema(
-            {
-              ...getInterface(record.interface),
-              default: data?.data,
-            },
-            '{{ useUpdateActionAndRefreshCM }}',
-          );
-          setSchema(schema);
-          setVisible(true);
-        }}
-      >
-        编辑
-      </a>
       <SchemaComponent schema={schema} />
     </ActionContext.Provider>
   );
