@@ -1,4 +1,4 @@
-import { dateTimeProps } from './properties';
+import { dateTimeProps, defaultProps } from './properties';
 import { IField } from './types';
 
 export const createdAt: IField = {
@@ -21,6 +21,7 @@ export const createdAt: IField = {
     },
   },
   properties: {
+    ...defaultProps,
     ...dateTimeProps,
   },
 };

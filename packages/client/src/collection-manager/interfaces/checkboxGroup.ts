@@ -1,4 +1,4 @@
-import { dataSource } from './properties';
+import { dataSource, defaultProps } from './properties';
 import { IField } from './types';
 
 export const checkboxGroup: IField = {
@@ -17,6 +17,7 @@ export const checkboxGroup: IField = {
     },
   },
   properties: {
+    ...defaultProps,
     'uiSchema.enum': dataSource,
   },
 };

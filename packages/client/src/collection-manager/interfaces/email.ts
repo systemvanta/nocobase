@@ -1,3 +1,5 @@
+import { input } from './input';
+import { defaultProps } from './properties';
 import { IField } from './types';
 
 export const email: IField = {
@@ -14,9 +16,11 @@ export const email: IField = {
       type: 'string',
       // title,
       'x-component': 'Input',
-      'x-decorator': 'FormItem',
       'x-validator': 'email',
-      'x-designable-bar': 'Input.DesignableBar',
     },
   },
+  properties: {
+    ...defaultProps,
+  },
+  operators: input.operators,
 };
