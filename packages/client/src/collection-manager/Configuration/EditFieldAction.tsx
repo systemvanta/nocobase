@@ -102,7 +102,7 @@ export const EditFieldAction = (props) => {
         onClick={async () => {
           const { data } = await api.resource('collections.fields', record.collectionName).get({
             filterByTk: record.name,
-            appends: ['uiSchema'],
+            appends: record.interface === 'subTable' ? ['uiSchema', 'children'] : ['uiSchema'],
           });
           const schema = getSchema({
             ...getInterface(record.interface),
