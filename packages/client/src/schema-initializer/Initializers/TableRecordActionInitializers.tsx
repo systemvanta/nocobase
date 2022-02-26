@@ -126,13 +126,29 @@ export const TableRecordActionInitializers = (props: any) => {
                         properties: {
                           actions: {
                             type: 'void',
-                            'x-initializer': 'PopupFormActionInitializers',
-                            'x-decorator': 'DndContext',
                             'x-component': 'ActionBar',
                             'x-component-props': {
                               layout: 'one-column',
                             },
-                            properties: {},
+                            properties: {
+                              cancel: {
+                                title: '{{ t("Cancel") }}',
+                                'x-action': 'cancel',
+                                'x-component': 'Action',
+                                'x-component-props': {
+                                  useAction: '{{ cm.useCancelAction }}',
+                                },
+                              },
+                              submit: {
+                                title: '{{ t("Submit") }}',
+                                'x-action': 'submit',
+                                'x-component': 'Action',
+                                'x-component-props': {
+                                  type: 'primary',
+                                  useAction: '{{ cm.useUpdateAction }}',
+                                },
+                              },
+                            },
                           },
                         },
                       },
