@@ -23,7 +23,9 @@ const createSchema = (collectionName) => {
       form: {
         type: 'void',
         'x-decorator': 'Form',
-        'x-decorator-props': {},
+        'x-decorator-props': {
+          useValues: '{{ cm.useValuesFromRA }}',
+        },
         properties: {
           grid: {
             type: 'void',
@@ -33,7 +35,7 @@ const createSchema = (collectionName) => {
           },
           actions: {
             type: 'void',
-            'x-initializer': 'FormActionInitializers',
+            'x-initializer': 'RecordFormActionInitializers',
             'x-component': 'ActionBar',
             'x-component-props': {
               layout: 'one-column',
@@ -41,7 +43,17 @@ const createSchema = (collectionName) => {
                 marginTop: 24,
               },
             },
-            properties: {},
+            properties: {
+              submit: {
+                title: '{{ t("Submit") }}',
+                'x-action': 'submit',
+                'x-component': 'Action',
+                'x-component-props': {
+                  type: 'primary',
+                  useAction: '{{ cm.useUpdateViewAction }}',
+                },
+              },
+            },
           },
         },
       },
