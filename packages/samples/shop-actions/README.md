@@ -1,4 +1,4 @@
-# Modeling for simple shop scenario
+# Actions for simple shop scenario
 
 ## Register
 
