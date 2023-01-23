@@ -1,4 +1,4 @@
-# v0.8.1: 数据表继承
+# v0.9.0: 数据表继承
 
 数据表继承基于 [PostgreSQL 的 INHERITS 语法](https://www.postgresql.org/docs/current/tutorial-inheritance.html) 实现，仅限于 PostgreSQL 数据库安装的 NocoBase 时才会提供。
 
