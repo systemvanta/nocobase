@@ -6,6 +6,7 @@ import {
   useBlockRequestV2,
   useBlockV2,
   withSchemaComponentProps,
+  DataBlockDecorator,
 } from '@nocobase/client';
 import { createApp } from './createApp';
 import { Switch, Table, TableProps } from 'antd';
@@ -81,10 +82,20 @@ function useDemoTableProps(): DemoTableProps {
 const collection = 'users';
 const action = 'list';
 
+const useTableDataBlockDecoratorProps: DataBlockDecorator = () => {
+  return {
+    type: 'collection-list',
+    params: {
+      address: 'New York',
+    },
+  };
+};
+
 const schema = {
   type: 'void',
   name: 'hello',
   'x-decorator': 'DataBlockProviderV2',
+  'x-use-decorator-props': 'useTableDataBlockDecoratorProps',
   'x-component': 'DemoTable',
   'x-use-component-props': 'useDemoTableProps',
   'x-decorator-props': {
@@ -106,13 +117,13 @@ const Demo = () => {
 const mocks = {
   [`${collection}:${action}`]: function (config: any) {
     console.log('请求结果');
-    const { page = 1, pageSize } = config.params;
+    const { page = 1, pageSize, address } = config.params;
     const fixedData = [];
     for (let i = 0; i < pageSize; i += 1) {
       fixedData.push({
         id: (page - 1) * pageSize + i + 1,
         name: ['Light', 'Bamboo', 'Little'][i % 3],
-        address: `New York No. ${i + 1} Lake Park`,
+        address: `${address} No. ${i + 1} Lake Park`,
       });
     }
     return {
@@ -122,6 +133,10 @@ const mocks = {
   },
 };
 
-const Root = createApp(Demo, { components: { DemoTable }, scopes: { useDemoTableProps } }, mocks);
+const Root = createApp(
+  Demo,
+  { components: { DemoTable }, scopes: { useDemoTableProps, useTableDataBlockDecoratorProps } },
+  mocks,
+);
 
 export default Root;

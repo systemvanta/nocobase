@@ -1,10 +1,11 @@
-import React, { FC, useEffect, useMemo, useState } from 'react';
+import React, { FC, useEffect, useState } from 'react';
 import {
-  RecordV2,
   RecordProviderV2,
   SchemaComponent,
   useBlockRequestV2,
   withSchemaComponentProps,
+  DataBlockDecorator,
+  useRecordV2,
 } from '@nocobase/client';
 import { createApp } from './createApp';
 import { Button, Form, Input, InputNumber, Select } from 'antd';
@@ -18,14 +19,7 @@ interface DemoFormFieldType {
 type DemoFormProps = FormProps<DemoFormFieldType>;
 const DemoForm: FC<DemoFormProps> = withSchemaComponentProps((props) => {
   return (
-    <Form
-      name="basic"
-      labelCol={{ span: 8 }}
-      wrapperCol={{ span: 16 }}
-      style={{ maxWidth: 600 }}
-      autoComplete="off"
-      {...props}
-    >
+    <Form labelCol={{ span: 8 }} wrapperCol={{ span: 16 }} style={{ maxWidth: 600 }} autoComplete="off" {...props}>
       <Form.Item<DemoFormFieldType>
         label="Username"
         name="username"
@@ -62,6 +56,14 @@ function useDemoFormProps(): DemoFormProps {
   };
 }
 
+const useFormBlockDecoratorProps: DataBlockDecorator = () => {
+  const { current } = useRecordV2<{ filterByTk: number }>();
+  return {
+    type: 'collection-get',
+    filterByTk: current.filterByTk,
+  };
+};
+
 const collection = 'users';
 const action = 'get';
 
@@ -69,10 +71,10 @@ const schema = {
   type: 'void',
   name: 'hello',
   'x-decorator': 'DataBlockProviderV2',
+  'x-use-decorator-props': 'useFormBlockDecoratorProps',
   'x-component': 'DemoForm',
   'x-use-component-props': 'useDemoFormProps',
   'x-decorator-props': {
-    resource: collection,
     collection: collection,
     action: action,
   },
@@ -80,11 +82,8 @@ const schema = {
 
 const Demo = () => {
   const [id, setId] = useState(1);
-  const record = useMemo(() => {
-    return new RecordV2({ current: { filterByTk: id } });
-  }, [id]);
   return (
-    <RecordProviderV2 record={record}>
+    <RecordProviderV2 current={{ filterByTk: id }}>
       <Select
         defaultValue={id}
         options={[
@@ -113,6 +112,10 @@ const mocks = {
   },
 };
 
-const Root = createApp(Demo, { components: { DemoForm }, scopes: { useDemoFormProps } }, mocks);
+const Root = createApp(
+  Demo,
+  { components: { DemoForm }, scopes: { useDemoFormProps, useFormBlockDecoratorProps } },
+  mocks,
+);
 
 export default Root;
