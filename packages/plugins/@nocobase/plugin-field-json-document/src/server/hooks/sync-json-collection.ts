@@ -12,7 +12,7 @@ import _ from 'lodash';
 
 export const syncJSONCollection = (db: Database) => {
   return async (model: Model, { transaction }) => {
-    const { type, key, fields = [] } = model.get();
+    const { type, key, fields } = model.get();
     if (type !== 'JSONDocument') {
       return;
     }
@@ -25,6 +25,9 @@ export const syncJSONCollection = (db: Database) => {
       transaction,
     });
     if (!targetModel) {
+      if (!fields) {
+        throw new Error('Fields is required for json document');
+      }
       fields.push({
         interface: 'id',
         title: 'Index',
@@ -37,8 +40,7 @@ export const syncJSONCollection = (db: Database) => {
           'x-read-pretty': true,
         },
       });
-      const collectionRepo = db.getRepository('collections');
-      targetModel = await collectionRepo.create({
+      targetModel = await repo.create({
         values: {
           title: target,
           name: target,
@@ -54,6 +56,9 @@ export const syncJSONCollection = (db: Database) => {
       model.set('options', Object.assign(model.get('options'), { target, targetKey }));
       return;
     }
+    if (!fields) {
+      return;
+    }
     const existFields = await targetModel.getFields({ transaction });
     const deletedFields = existFields.filter(
       (field: any) => field.name !== targetKey && !fields.find((f: any) => f.name === field.name),
@@ -61,10 +66,11 @@ export const syncJSONCollection = (db: Database) => {
     for (const field of deletedFields) {
       await field.destroy({ transaction });
     }
+    const indexField = existFields.find((field: any) => field.name === targetKey);
     [targetModel] = await repo.update({
       filterByTk: target,
       values: {
-        fields,
+        fields: [indexField.dataValues, ...fields],
       },
       updateAssociationValues: ['fields'],
       transaction,
