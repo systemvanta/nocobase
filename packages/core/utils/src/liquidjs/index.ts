@@ -8,9 +8,10 @@
  */
 
 import { Liquid } from 'liquidjs';
-import { registerFilters } from './filters';
+import { variableFilters } from '../variable';
 const engine = new Liquid();
 
-registerFilters(engine);
-
+variableFilters.forEach(({ name, filterFn }) => {
+  engine.registerFilter(name, filterFn);
+});
 export default engine;
