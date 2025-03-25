@@ -7,7 +7,7 @@ import React from 'react';
 
 const scope = [
   { label: 'v1', value: 'v1' },
-  { label: 'Date', value: '$nDate', children: [{ label: 'Now', value: 'now' }] },
+  { label: 'Date', value: '$nDate', children: [{ label: 'Now', value: 'now', type: 'date' }] },
 ];
 
 const useFormBlockProps = () => {
@@ -30,14 +30,6 @@ const schema = {
       'x-component': 'Variable.Input',
       'x-component-props': {
         scope,
-        variableHelperMapping: {
-          rules: [
-            {
-              variable: '$nDate.*',
-              helpers: ['date.*'],
-            },
-          ],
-        },
       },
     },
     output: {
