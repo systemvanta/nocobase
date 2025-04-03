@@ -47,7 +47,7 @@ export default () => {
 
   return (
     <Button type="primary" onClick={handleClick}>
-      同时触发对话框和通知
+      点击
     </Button>
   );
 };
