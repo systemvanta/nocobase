@@ -7,7 +7,9 @@
  * For more information, please refer to: https://www.nocobase.com/agreement.
  */
 
-export * from './GridFlowModel';
+export * from './BlockFlowModel';
+export * from './BlockGridFlowModel';
+export * from './FormFlowModel';
 export * from './PageFlowModel';
 export * from './PageTabFlowModel';
 //
