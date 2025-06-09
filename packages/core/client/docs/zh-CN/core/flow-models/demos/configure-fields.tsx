@@ -110,16 +110,22 @@ class ConfigureFieldsFlowModel extends FlowModel<S> {
           menu={{
             items: this.getFieldMenuItems(),
             onClick: (info) => {
-              this.addSubModel('fields', {
-                use: 'FieldModel',
-                stepParams: {
-                  default: {
-                    step1: {
-                      fieldPath: info.key,
-                    },
-                  },
-                },
-              });
+              // const model = this.addSubModel('fields', {
+              //   use: 'FieldModel',
+              //   stepParams: {
+              //     default: {
+              //       step1: {
+              //         fieldPath: info.key,
+              //       },
+              //     },
+              //   },
+              // });
+              // const r = await model.openStepSettingsDialog();
+              // if (r) {
+              //   model.save();
+              // } else {
+              //   model.flowEngine.removeModel(model.uid);
+              // }
             },
           }}
         >
