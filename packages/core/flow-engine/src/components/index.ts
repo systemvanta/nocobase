@@ -9,3 +9,4 @@
 
 export * from './FlowModelRenderer';
 export * from './settings';
+export * from './subModel';
