@@ -8,11 +8,8 @@
  */
 
 import { observer } from '@formily/reactive-react';
-import { CodeOutlined, FileMarkdownOutlined, CloudOutlined } from '@ant-design/icons';
-import React, { useMemo } from 'react';
-import { FlowModel } from '../../models';
+import React from 'react';
 import { AddSubModelButton, AddSubModelButtonProps } from './AddSubModelButton';
-import _ from 'lodash';
 
 interface AddBlockButtonProps extends Omit<AddSubModelButtonProps, 'subModelType' | 'subModelKey'> {
   subModelKey?: string;
