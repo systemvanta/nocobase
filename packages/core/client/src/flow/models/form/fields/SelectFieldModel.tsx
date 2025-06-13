@@ -25,8 +25,9 @@ export class SelectFieldModel extends FormItemModel {
             Select,
             {
               style: {
-                width: 240,
+                width: '100%',
               },
+              ...this.props,
               options: this.props.dataSource,
             },
           ]}
@@ -37,7 +38,7 @@ export class SelectFieldModel extends FormItemModel {
 }
 
 SelectFieldModel.registerFlow({
-  key: 'default',
+  key: 'default1',
   auto: true,
   steps: {
     step1: {
@@ -45,6 +46,7 @@ SelectFieldModel.registerFlow({
         const field = ctx.globals.dataSourceManager.getCollectionField(params.fieldPath);
         const { uiSchema } = field.options;
         ctx.model.field = field;
+        ctx.model.setProps({ ...uiSchema?.['x-component-props'] });
         ctx.model.setProps('dataSource', uiSchema?.enum || []);
       },
     },
