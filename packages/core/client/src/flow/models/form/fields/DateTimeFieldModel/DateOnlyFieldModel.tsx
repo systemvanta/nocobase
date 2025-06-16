@@ -11,13 +11,11 @@ import { StringDatePicker } from './StringDatePicker';
 
 export class DateOnlyFieldModel extends FormFieldModel {
   get component() {
-    console.log(this.props);
     return [
       StringDatePicker,
       {
         ...this.props,
         showTime: false,
-        // format: this.props.dateFormat,
         utc: false,
         onChange: (val: string | undefined) => {
           console.log(val);
