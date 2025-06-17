@@ -13,10 +13,6 @@ import { Radio } from '@formily/antd-v5';
 export class RadioGroupFieldModel extends FormFieldModel {
   static supportedFieldInterfaces = ['radioGroup'];
 
-  setDataSource(dataSource?: any[]) {
-    this.field.dataSource = dataSource;
-  }
-
   get component() {
     return [Radio.Group, {}];
   }
