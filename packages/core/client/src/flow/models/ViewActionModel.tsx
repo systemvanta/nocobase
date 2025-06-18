@@ -27,14 +27,21 @@ ViewActionModel.registerFlow({
   steps: {
     step1: {
       handler(ctx, params) {
-        ctx.globals.drawer.open({
+        // eslint-disable-next-line prefer-const
+        let currentDrawer: any;
+
+        function DrawerContent() {
+          return (
+            <div>
+              <FlowPageComponent parentId={ctx.model.uid} sharedContext={{ ...ctx.extra, currentDrawer }} />
+            </div>
+          );
+        }
+
+        currentDrawer = ctx.globals.drawer.open({
           title: '命令式 Drawer',
           width: 800,
-          content: (
-            <div>
-              <FlowPageComponent uid={`${ctx.model.uid}-drawer`} />
-            </div>
-          ),
+          content: <DrawerContent />,
         });
       },
     },
