@@ -7,20 +7,25 @@
  * For more information, please refer to: https://www.nocobase.com/agreement.
  */
 
+import React from 'react';
 import { ActionModel } from './ActionModel';
 
-export class BulkDeleteActionModel extends ActionModel {}
+export class BulkDeleteActionModel extends ActionModel {
+  title = 'Delete';
+}
 
 BulkDeleteActionModel.registerFlow({
-  key: 'handleBulkDelete',
+  key: 'event1',
   on: {
-    eventName: 'onClick',
+    eventName: 'click',
   },
-  title: '删除',
   steps: {
-    delete: {
+    step1: {
       handler(ctx, params) {
-        console.log('Bulk delete action triggered', ctx);
+        ctx.globals.modal.confirm({
+          title: `Selected Rows`,
+          content: <pre>{JSON.stringify(ctx.extra.currentResource?.getSelectedRows(), null, 2)}</pre>,
+        });
       },
     },
   },
