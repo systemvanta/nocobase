@@ -7,7 +7,7 @@
  * For more information, please refer to: https://www.nocobase.com/agreement.
  */
 
-import { FormFieldModel } from '../../data-blocks/form/FormFieldModel';
+import { FormFieldModel } from '../../data-blocks/form/fields/FormFieldModel';
 
 // null 表示不支持任何字段接口，* 表示支持所有字段接口
 export type SupportedFieldInterfaces = string[] | '*' | null;
