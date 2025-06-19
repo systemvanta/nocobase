@@ -24,8 +24,8 @@ import { FormFieldModel } from './FormFieldModel';
 
 export class FormModel extends BlockFlowModel {
   form: Form;
-  resource: SingleRecordResource;
-  collection: Collection;
+  declare resource: SingleRecordResource;
+  // collection: Collection;
 
   render() {
     return (
