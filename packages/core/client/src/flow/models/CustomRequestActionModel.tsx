@@ -18,7 +18,7 @@ import { BlocksSelector } from '../../schema-component/antd/action/Action.Design
 export class CustomRequestActionModel extends ActionModel {
   defaultProps: ButtonProps = {
     type: 'link',
-    title: 'Custom Request',
+    title: 'Custom request',
   };
 }
 
