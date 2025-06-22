@@ -22,10 +22,11 @@ export class TableDateTimeFieldModel extends TableFieldModel {
   ];
 
   public render() {
+    const value = this.getValue();
     return (
       <div>
         {this.props.prefix}
-        {dayjs(this.getValue()).format('YYYY-MM-DD')}
+        {value && dayjs(this.getValue()).format('YYYY-MM-DD')}
         {this.props.suffix}
       </div>
     );
