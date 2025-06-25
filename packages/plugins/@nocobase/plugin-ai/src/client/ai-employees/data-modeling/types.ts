@@ -230,22 +230,30 @@ export interface PasswordFieldOptions extends BaseColumnFieldOptions {
 }
 export interface BelongsToFieldOptions extends BaseRelationFieldOptions, SequelizeBelongsToOptions {
   type: 'belongsTo';
-  target?: string;
+  foreignKey: string;
+  target: string;
+  targetKey: string;
 }
 export interface HasOneFieldOptions extends BaseRelationFieldOptions, SequelizeHasOneOptions {
   type: 'hasOne';
+  sourceKey: string;
+  target: string;
+  foreignKey: string;
 }
 export interface HasManyFieldOptions extends MultipleRelationFieldOptions, SequelizeHasManyOptions {
   type: 'hasMany';
-  target?: string;
+  sourceKey: string;
+  target: string;
+  foreignKey: string;
 }
 export interface BelongsToManyFieldOptions
   extends MultipleRelationFieldOptions,
     Omit<SequelizeBelongsToManyOptions, 'through'> {
   type: 'belongsToMany';
-  target?: string;
-  through?: string;
-  throughScope?: AssociationScope;
-  throughUnique?: boolean;
-  throughParanoid?: boolean;
+  target: string;
+  through: string;
+  sourceKey: string;
+  foreignKey: string;
+  otherKey: string;
+  targetKey: string;
 }
