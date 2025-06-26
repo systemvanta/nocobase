@@ -24,17 +24,10 @@ ViewActionModel.registerFlow({
     eventName: 'click',
   },
   steps: {
-    popup: {
-      use: 'popup',
+    openView: {
+      use: 'openView',
       defaultParams(ctx) {
-        return {
-          sharedContext: {
-            parentExtra: ctx.extra,
-            parentShared: ctx.shared,
-            parentRecord: ctx.extra?.currentRecord,
-            parentBlockModel: ctx.shared?.currentBlockModel,
-          },
-        };
+        return {};
       },
     },
   },
