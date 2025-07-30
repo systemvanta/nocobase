@@ -7,15 +7,18 @@
  * For more information, please refer to: https://www.nocobase.com/agreement.
  */
 
-import { ChatOpenAI } from '@langchain/openai';
-import { LLMProvider, SupportedModel } from './provider';
-import model from 'packages/core/client/docs/zh-CN/core/flow-contexts/demos/model';
+import { ChatOpenAI, OpenAIEmbeddings } from '@langchain/openai';
+import { LLMProvider, EmbeddingProvider } from './provider';
+import { LLMProviderMeta, SupportedModel } from '../manager/ai-manager';
+import { EmbeddingsInterface } from '@langchain/core/embeddings';
+
+const OPENAI_URL = 'https://api.openai.com/v1';
 
 export class OpenAIProvider extends LLMProvider {
   declare chatModel: ChatOpenAI;
 
   get baseURL() {
-    return 'https://api.openai.com/v1';
+    return OPENAI_URL;
   }
 
   createModel() {
@@ -42,7 +45,23 @@ export class OpenAIProvider extends LLMProvider {
   }
 }
 
-export const openaiProviderOptions = {
+export class OpenAiEmbeddingProvider extends EmbeddingProvider {
+  protected getDefaultUrl(): string {
+    return OPENAI_URL;
+  }
+
+  createEmbedding(): EmbeddingsInterface {
+    return new OpenAIEmbeddings({
+      configuration: {
+        baseURL: this.baseUrl ?? '',
+        apiKey: this.apiKey,
+      },
+      model: this.model,
+    });
+  }
+}
+
+export const openaiProviderOptions: LLMProviderMeta = {
   title: 'OpenAI',
   supportedModel: [SupportedModel.LLM, SupportedModel.EMBEDDING],
   models: {
@@ -68,4 +87,5 @@ export const openaiProviderOptions = {
     [SupportedModel.EMBEDDING]: ['text-embedding-3-small', 'text-embedding-3-large', 'text-embedding-ada-002'],
   },
   provider: OpenAIProvider,
+  embedding: OpenAiEmbeddingProvider,
 };
