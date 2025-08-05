@@ -10,7 +10,7 @@
 import React from 'react';
 import { Radio } from 'antd';
 import { ObjectField, Field, connect } from '@formily/react';
-import { ChartOptionsEditor } from './ChartOptionsEditor';
+import { JavaScriptEditor } from './JavaScriptEditor';
 import { useT } from '../../locale';
 import { FunctionOutlined, LineChartOutlined } from '@ant-design/icons';
 
@@ -35,17 +35,15 @@ const OptionsMode: React.FC = connect(({ value = 'custom', onChange }) => {
 
 export const ChartOptionsPanel: React.FC = () => {
   return (
-    <ObjectField name="chart">
-      <ObjectField name="option">
-        <div
-          style={{
-            marginBottom: '8px',
-          }}
-        >
-          <Field name="mode" component={[OptionsMode]} />
-        </div>
-        <Field name="raw" component={[ChartOptionsEditor]} initialValue="{}" />
-      </ObjectField>
+    <ObjectField name="chart.option">
+      <div
+        style={{
+          marginBottom: '8px',
+        }}
+      >
+        <Field name="mode" component={[OptionsMode]} />
+      </div>
+      <Field name="raw" component={[JavaScriptEditor]} initialValue="{}" />
     </ObjectField>
   );
 };
