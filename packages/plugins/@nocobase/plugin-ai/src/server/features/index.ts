@@ -7,9 +7,9 @@
  * For more information, please refer to: https://www.nocobase.com/agreement.
  */
 
-import { PluginFeatureManager } from './feature-manager';
-import { VectorDatabaseFeature } from './vector-database';
-import { VectorDatabaseProviderFeature } from './vector-database-provider';
+import type { PluginFeatureManager } from './feature-manager';
+import type { VectorDatabaseFeature } from './vector-database';
+import type { VectorDatabaseProviderFeature } from './vector-database-provider';
 
 export type AIPluginFeatures = {
   vectorDatabase: VectorDatabaseFeature;
@@ -21,8 +21,8 @@ export interface AIPluginFeatureManager extends PluginFeatureManager<AIPluginFea
   get vectorDatabaseProvider(): VectorDatabaseProviderFeature;
 }
 
-export { VectorDatabaseFeature, VectorDatabaseInfo } from './vector-database';
-export {
+export type { VectorDatabaseFeature, VectorDatabaseInfo } from './vector-database';
+export type {
   VectorDatabaseProviderFeature,
   VectorDatabaseProviderInfo,
   VectorDatabaseProvider,
