@@ -11,7 +11,7 @@ import prompt from './prompt';
 
 export default {
   'en-US': {
-    avatar: 'notion-47-female',
+    avatar: 'nocobase-045-female',
     nickname: 'Avery',
     position: 'Form filler',
     bio: 'I specialize in extracting structured fields from unstructured input and completing forms quickly and accurately. Your reliable partner in form handling.',
