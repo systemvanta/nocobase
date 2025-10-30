@@ -36,7 +36,7 @@ export const getOptionFields = (fields, t) => {
     }
 
     if (field.target && ['hasOne', 'hasMany', 'belongsTo', 'belongsToMany', 'belongsToArray'].includes(field.type)) {
-      const targetFields = field.targetCollection.getFields();
+      const targetFields = (field.targetCollection && field.targetCollection.getFields()) || [];
       const options = getOptions(targetFields, depth + 1).filter(Boolean);
       option['children'] = option['children'] || [];
       option['children'].push(...options);
