@@ -1,14 +1,14 @@
 {
-  "Reference block": "Reference block",
-  "Reference settings": "Reference settings",
-  "Reference mode": "Reference mode",
   "Block UID": "Block UID",
   "Block UID is already set and cannot be modified": "Block UID is already set and cannot be modified",
-  "Reference": "Reference",
   "Copy": "Copy",
-  "Target UID": "Target UID",
+  "Other blocks": "Other blocks",
   "Please configure target block": "Please configure target block",
-  "Target block is invalid": "Target block is invalid",
+  "Reference": "Reference",
+  "Reference block": "Reference block",
+  "Reference mode": "Reference mode",
+  "Reference settings": "Reference settings",
   "Some configurations using uid may need to be reconfigured": "Some configurations using uid may need to be reconfigured",
-  "Other blocks": "Other blocks"
+  "Target UID": "Target UID",
+  "Target block is invalid": "Target block is invalid"
 }
