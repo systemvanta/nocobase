@@ -1,18 +1,18 @@
 [
   {
-    "text": "开始",
+    "text": "Start",
     "link": "/get-started/how-nocobase-works"
   },
   {
-    "text": "手册",
+    "text": "Dokumentacja",
     "link": "/guide/"
   },
   {
-    "text": "开发",
+    "text": "Deweloperzy",
     "link": "/development/"
   },
   {
-    "text": "插件",
+    "text": "Wtyczki",
     "link": "/plugins"
   },
   {
