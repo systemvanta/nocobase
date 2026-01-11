@@ -8,35 +8,55 @@
  */
 
 import { defineAction, observer, tExpr, useFlowContext } from '@nocobase/flow-engine';
+import { isEqual } from 'lodash';
 import React from 'react';
 import { FieldAssignRulesEditor, type FieldAssignRuleItem } from '../components/FieldAssignRulesEditor';
+import {
+  collectLegacyDefaultValueRulesFromFormModel,
+  mergeAssignRulesWithLegacyDefaults,
+} from '../models/blocks/form/legacyDefaultValueMigration';
 
-const FormAssignRulesUI = observer((props: { value?: FieldAssignRuleItem[]; onChange?: (value: any) => void }) => {
-  const ctx = useFlowContext();
-  const t = ctx.model.translate.bind(ctx.model);
+const FormAssignRulesUI = observer(
+  (props: { value?: FieldAssignRuleItem[]; onChange?: (value: FieldAssignRuleItem[]) => void }) => {
+    const ctx = useFlowContext();
+    const t = ctx.model.translate.bind(ctx.model);
 
-  const fieldOptions = React.useMemo(() => {
-    try {
+    const fieldOptions = React.useMemo(() => {
       const items = ctx.model?.subModels?.grid?.subModels?.items || [];
       return items.map((model: any) => ({
         label: model.props?.label || model.props?.name,
         value: model.uid,
       }));
-    } catch {
-      return [];
-    }
-  }, [ctx.model]);
+    }, [ctx.model]);
 
-  return (
-    <FieldAssignRulesEditor
-      t={t}
-      fieldOptions={fieldOptions}
-      value={props.value as any}
-      onChange={props.onChange as any}
-      showValueEditorWhenNoField
-    />
-  );
-});
+    // 兼容：将字段级默认值（editItemSettings/formItemSettings.initialValue）合并到表单级 assignRules 里展示
+    const mergedValue = React.useMemo(() => {
+      const legacyDefaults = collectLegacyDefaultValueRulesFromFormModel(ctx.model);
+      return mergeAssignRulesWithLegacyDefaults(props.value, legacyDefaults);
+    }, [ctx.model, props.value]);
+
+    // 仅在首次打开时，把合并结果写回到当前 step 表单状态，便于用户在此处编辑/删除后统一保存
+    const hasInitializedMergeRef = React.useRef(false);
+    React.useEffect(() => {
+      if (hasInitializedMergeRef.current) return;
+      hasInitializedMergeRef.current = true;
+      if (typeof props.onChange !== 'function') return;
+      if (!isEqual(props.value || [], mergedValue || [])) {
+        props.onChange(mergedValue);
+      }
+    }, [mergedValue, props.onChange, props.value]);
+
+    return (
+      <FieldAssignRulesEditor
+        t={t}
+        fieldOptions={fieldOptions}
+        value={mergedValue}
+        onChange={props.onChange}
+        showValueEditorWhenNoField
+      />
+    );
+  },
+);
 
 export const formAssignRules = defineAction({
   name: 'formAssignRules',
