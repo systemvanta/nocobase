@@ -7,7 +7,8 @@ description: |
   Provides block templates and popup templates for UI reuse.
 isFree: true
 builtIn: true
-defaultEnabled: true
+defaultEnabled: false
+editionLevel: 0
 ---
 
 # UI templates
