@@ -9,11 +9,15 @@
 
 import { TinyColor } from '@ctrl/tinycolor';
 import { useEffect } from 'react';
-import { defaultTheme } from '../global-theme';
-import { useToken } from '../style';
+import { CustomToken, defaultTheme } from '@nocobase/client-v2';
+import { theme } from 'antd';
+
+interface Result extends ReturnType<typeof theme.useToken> {
+  token: CustomToken;
+}
 
 export const CSSVariableProvider = ({ children }) => {
-  const { token } = useToken();
+  const { token } = theme.useToken() as Result;
 
   const colorBgScrollTrack = token.colorFillTertiary;
   const colorBgScrollBar = new TinyColor(token.colorFill).onBackground(token.colorFillSecondary).toHexShortString();
@@ -87,13 +91,13 @@ export const CSSVariableProvider = ({ children }) => {
     token.paddingContentVerticalSM,
     token.sizeXXL,
     token.colorTextHeaderMenu,
-    // 侧边菜单栏相关依赖
     token.colorBgSider,
     token.colorBgSiderMenuHover,
     token.colorBgSiderMenuActive,
     token.colorTextSiderMenu,
     token.colorTextSiderMenuHover,
     token.colorTextSiderMenuActive,
+    token.colorBgHeaderMenuActive,
   ]);
 
   return children;
