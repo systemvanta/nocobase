@@ -8,4 +8,5 @@
  */
 
 export * from './permissions';
+export * from './config';
 export { default } from './plugin';
