@@ -10,18 +10,17 @@
 import { Plugin } from '@nocobase/client';
 import { ErrorPage } from './ErrorPage';
 import { InteractionPage } from './InteractionPage';
-import models from './models';
+import models from '../client-v2/models';
 
 export class PluginIdpOauthClient extends Plugin {
   async load() {
-    const plugin = this as any;
-    plugin.flowEngine.registerModels(models);
-    plugin.router.add('idp-oauth.interaction', {
+    this.app.flowEngine.registerModels(models);
+    this.router.add('idp-oauth.interaction', {
       path: '/idp-oauth/interaction/:uid',
       Component: InteractionPage,
       skipAuthCheck: true,
     });
-    plugin.router.add('idp-oauth.error', {
+    this.router.add('idp-oauth.error', {
       path: '/idp-oauth/error',
       Component: ErrorPage,
       skipAuthCheck: true,
