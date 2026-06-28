@@ -7,4 +7,5 @@
  * For more information, please refer to: https://www.nocobase.com/agreement.
  */
 
+export * from './runjs-studio/contract';
 export { default } from './plugin';
