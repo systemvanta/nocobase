@@ -10,6 +10,8 @@
 export * from './permissions';
 export * from './config';
 export * from './runjs-sources';
+export * from './services/VscFileService';
 export * from '../shared/errors';
+export * from '../shared/types';
 export * from '../shared/runjs-source-types';
 export { default } from './plugin';
