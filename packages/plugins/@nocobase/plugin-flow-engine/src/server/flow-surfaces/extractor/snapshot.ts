@@ -302,7 +302,7 @@ export async function loadFlowSurfaceAutoSnapshotsFromDirectory(
       }
       const snapshot = await readFlowSurfaceAutoSnapshotFile(pinnedDirectory, fileName, input.diagnosticWarnings);
       if (snapshot) {
-        snapshots.push(refreshFlowSurfaceAutoSnapshotInferredAuthoring(snapshot));
+        snapshots.push(snapshot);
       }
     }
     return snapshots;
