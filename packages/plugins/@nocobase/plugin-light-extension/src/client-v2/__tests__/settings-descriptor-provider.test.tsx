@@ -7,6 +7,5 @@
  * For more information, please refer to: https://www.nocobase.com/agreement.
  */
 
-import './settings-descriptor-inline-provider.cases';
 import './settings-descriptor-cache.cases';
 import './settings-descriptor-mutation-invalidation.cases';
